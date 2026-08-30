@@ -18,6 +18,7 @@ import argparse
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vault", required=True)
+    ap.add_argument("--mem-out", default="", help="explicit MEMORY.md path (else $VAULT/MEMORY.md)")
     ap.add_argument("--max-primary", type=int, default=30)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -62,6 +63,8 @@ def main():
         print(content)
     else:
         mem = os.path.join(args.vault, "MEMORY.md")
+        if args.mem_out:
+            mem = args.mem_out
         # If MEMORY.md is a symlink, write to target
         if os.path.islink(mem):
             mem = os.path.realpath(mem)
